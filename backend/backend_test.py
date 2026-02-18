@@ -80,23 +80,72 @@ class LogistHaulAPITester:
         )
         return success
 
-    def test_moltbot_status_initial(self):
-        """Test Moltbot status endpoint (should not be running initially)"""
-        success, response = self.run_test(
-            "Moltbot Status (Initial)",
+    def test_health_check(self):
+        """Test backend health check endpoint"""
+        print("\n--- Testing Health Check ---")
+        
+        # Test root endpoint
+        success1, _ = self.run_test(
+            "Health Check Root /api/",
             "GET",
-            "moltbot/status",
+            "",
             200
         )
+        
+        # Test if there's a dedicated health endpoint
+        success2, _ = self.run_test(
+            "Health Check /api/health",
+            "GET",
+            "health",
+            200
+        )
+        
+        # At least one should work
+        return success1 or success2
+
+    def test_auth_endpoints(self):
+        """Test auth endpoints that should exist"""
+        print("\n--- Testing Auth Endpoints ---")
+        
+        # Test instance status (public endpoint)
+        success1, response = self.run_test(
+            "GET /auth/instance",
+            "GET", 
+            "auth/instance",
+            200
+        )
+        
+        if success1:
+            data = response.json()
+            print(f"   Instance locked: {data.get('locked')}")
+        
+        # Test /auth/me without authentication (should return 401)
+        success2, _ = self.run_test(
+            "GET /auth/me (no auth)",
+            "GET",
+            "auth/me", 
+            401
+        )
+        
+        return success1 and success2
+
+    def test_openclaw_status_endpoint(self):
+        """Test OpenClaw/MoltBot status endpoint"""
+        success, response = self.run_test(
+            "OpenClaw Status Endpoint",
+            "GET",
+            "openclaw/status",
+            200
+        )
+        
         if success:
             data = response.json()
-            if not data.get('running'):
-                print("   ✓ Moltbot is not running (expected)")
-                return True
-            else:
-                print("   ⚠ Moltbot is already running")
-                return True
-        return False
+            print(f"   OpenClaw running: {data.get('running')}")
+            if data.get('running'):
+                print(f"   Provider: {data.get('provider')}")
+                print(f"   Owner: {data.get('owner_user_id')}")
+        
+        return success
 
     def test_moltbot_start_validation(self, token=None):
         """Test Moltbot start endpoint validation"""
