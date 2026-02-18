@@ -125,13 +125,13 @@ export default function SetupPage() {
       });
       if (res.ok) {
         setStatus(null);
-        toast.success('OpenClaw stopped');
+        toast.success('LogistHaul stopped');
       } else {
         const data = await res.json().catch(() => ({}));
-        toast.error(data.detail || 'Failed to stop OpenClaw');
+        toast.error(data.detail || 'Failed to stop LogistHaul');
       }
     } catch (e) {
-      toast.error('Failed to stop OpenClaw');
+      toast.error('Failed to stop LogistHaul');
     }
   };
 
@@ -349,8 +349,8 @@ export default function SetupPage() {
                 </CardTitle>
                 <CardDescription className="text-zinc-400">
                   {status?.running && status?.is_owner 
-                    ? 'Restart OpenClaw with a different provider or key'
-                    : 'Enter your LLM provider credentials to start OpenClaw'
+                    ? 'Restart LogistHaul with a different provider or key'
+                    : 'Enter your LLM provider credentials to start LogistHaul'
                   }
                 </CardDescription>
               </CardHeader>
