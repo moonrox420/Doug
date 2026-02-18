@@ -75,12 +75,12 @@ export default function LoginPage() {
               <OpenClaw size={48} />
             </div>
             <CardTitle className="heading text-2xl font-semibold">
-              OpenClaw Setup
+              LogistHaul Setup
             </CardTitle>
             <CardDescription className="text-zinc-400">
               {instanceLock?.locked 
                 ? 'This is a private instance. Only the owner can sign in.'
-                : 'Sign in with Google to configure and access your personal OpenClaw instance.'
+                : 'Sign in with Google to configure and access your personal LogistHaul instance.'
               }
             </CardDescription>
           </CardHeader>
@@ -94,7 +94,7 @@ export default function LoginPage() {
                     <span className="font-medium">Private Instance</span>
                   </div>
                   <p className="text-red-400/80">
-                    This OpenClaw instance is private and access is restricted.
+                    This LogistHaul instance is private and access is restricted.
                   </p>
                 </div>
                 <button
@@ -133,7 +133,7 @@ export default function LoginPage() {
                 </Button>
                 
                 <p className="text-xs text-zinc-500 text-center">
-                  Your OpenClaw instance will be private and only accessible by you.
+                  Your LogistHaul instance will be private and only accessible by you.
                 </p>
               </>
             )}
@@ -148,7 +148,7 @@ export default function LoginPage() {
             rel="noreferrer"
             className="text-zinc-500 hover:text-zinc-400 underline underline-offset-2"
           >
-            OpenClaw
+            LogistHaul
           </a>
         </p>
       </motion.div>
