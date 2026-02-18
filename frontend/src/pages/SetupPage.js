@@ -67,7 +67,7 @@ export default function SetupPage() {
         const data = await res.json();
         setStatus(data);
         if (data.running && data.is_owner) {
-          toast.success('OpenClaw is already running!');
+          toast.success('LogistHaul is already running!');
         }
       }
     } catch (e) {
@@ -80,7 +80,7 @@ export default function SetupPage() {
   const stageText = useMemo(() => {
     if (progress < 10) return 'Waiting to start';
     if (progress < 30) return 'Validating configuration...';
-    if (progress < 60) return 'Starting OpenClaw services...';
+    if (progress < 60) return 'Starting LogistHaul services...';
     if (progress < 85) return 'Initializing Control UI...';
     if (progress < 95) return 'Almost ready...';
     return 'Redirecting to Control UI';
@@ -182,7 +182,7 @@ export default function SetupPage() {
 
       const data = await res.json();
       setProgress(95);
-      toast.success('OpenClaw started successfully!');
+      toast.success('LogistHaul started successfully!');
       
       // Build the Control UI URL with token for authentication
       // The Control UI accepts token as a query parameter which it stores in localStorage
@@ -198,7 +198,7 @@ export default function SetupPage() {
 
     } catch (e) {
       console.error(e);
-      setError(e.message || 'Unable to start OpenClaw');
+      setError(e.message || 'Unable to start LogistHaul');
       toast.error('Startup error: ' + (e.message || 'Unknown error'));
       setLoading(false);
       setProgress(0);
@@ -210,7 +210,7 @@ export default function SetupPage() {
       <div className="min-h-screen bg-[#0f0f10] flex items-center justify-center">
         <div className="text-zinc-400 flex items-center gap-2">
           <Loader2 className="w-5 h-5 animate-spin" />
-          {isAuthenticated === null ? 'Checking authentication...' : 'Checking OpenClaw status...'}
+          {isAuthenticated === null ? 'Checking authentication...' : 'Checking LogistHaul status...'}
         </div>
       </div>
     );
@@ -233,11 +233,11 @@ export default function SetupPage() {
             <div className="flex items-center gap-3 mb-2">
               <OpenClaw size={36} />
               <h1 className="heading text-2xl sm:text-3xl font-semibold tracking-tight">
-                OpenClaw Setup
+                LogistHaul Setup
               </h1>
             </div>
             <p className="text-zinc-400 text-sm sm:text-base">
-              Connect your LLM provider to start the OpenClaw Control UI.
+              Connect your LLM provider to start the LogistHaul Control UI.
             </p>
           </div>
           
@@ -285,10 +285,10 @@ export default function SetupPage() {
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 text-yellow-500 mb-4">
                   <AlertCircle className="w-5 h-5" />
-                  <span className="font-medium">OpenClaw in use</span>
+                  <span className="font-medium">LogistHaul in use</span>
                 </div>
                 <p className="text-zinc-400 text-sm">
-                  Another user is currently using OpenClaw. Please wait for them to stop their session.
+                  Another user is currently using LogistHaul. Please wait for them to stop their session.
                 </p>
               </CardContent>
             </Card>
@@ -307,7 +307,7 @@ export default function SetupPage() {
               <CardContent className="pt-6">
                 <div className="flex items-center gap-3 text-[#22c55e] mb-4">
                   <CheckCircle2 className="w-5 h-5" />
-                  <span className="font-medium">OpenClaw is running</span>
+                  <span className="font-medium">LogistHaul is running</span>
                 </div>
                 <p className="text-zinc-400 text-sm mb-4">
                   Provider: <span className="text-zinc-200 capitalize">{status.provider}</span>
@@ -483,7 +483,7 @@ export default function SetupPage() {
                       Starting...
                     </>
                   ) : (
-                    'Start OpenClaw'
+                    'Start LogistHaul'
                   )}
                 </Button>
                 
@@ -510,7 +510,7 @@ export default function SetupPage() {
           className="max-w-lg mt-8 text-center text-xs text-zinc-600"
         >
           <p>
-            OpenClaw is an open-source personal AI assistant.{' '}
+            LogistHaul is an open-source personal AI assistant.{' '}
             <a 
               href="https://github.com/openclaw/moltbot" 
               target="_blank" 
