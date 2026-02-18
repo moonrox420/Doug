@@ -426,7 +426,7 @@ export default function SetupPage() {
                       </Button>
                     </div>
                     <p id="apiKeyHelp" className="text-xs text-zinc-500">
-                      Your key is used only to start OpenClaw and is stored securely.
+                      Your key is used only to start LogistHaul and is stored securely.
                     </p>
                   </div>
                 )}
