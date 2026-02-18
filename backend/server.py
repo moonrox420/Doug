@@ -763,7 +763,7 @@ def check_gateway_running():
 
 @api_router.get("/")
 async def root():
-    return {"message": "OpenClaw Hosting API"}
+    return {"message": "LogistHaul Hosting API"}
 
 
 @api_router.post("/openclaw/start", response_model=OpenClawStartResponse)
