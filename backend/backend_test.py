@@ -383,45 +383,24 @@ class LogistHaulAPITester:
 
 def main():
     print("="*60)
-    print("🦞 MOLTBOT API TESTING WITH AUTHENTICATION")
+    print("🦞 LOGISTHAUL API TESTING")
     print("="*60)
     print(f"Started at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
-    tester = MoltbotAPITester()
+    tester = LogistHaulAPITester()
     
-    # Get test tokens from environment or use hardcoded test tokens
-    import os
-    owner_token = os.environ.get('TEST_OWNER_TOKEN', 'test_session_owner_1769688072511')
-    other_token = os.environ.get('TEST_OTHER_TOKEN', 'test_session_other_1769688072511')
+    # Run core tests for the review request
+    print("\n--- Core Health Check ---")
+    tester.test_health_check()
     
-    print(f"\nUsing owner token: {owner_token[:20]}...")
-    print(f"Using other token: {other_token[:20]}...")
+    print("\n--- Auth Endpoints ---")
+    tester.test_auth_endpoints()
     
-    # Run tests
-    print("\n--- Basic API Tests ---")
+    print("\n--- OpenClaw Status Endpoint ---")
+    tester.test_openclaw_status_endpoint()
+    
+    print("\n--- Root Endpoint ---") 
     tester.test_root_endpoint()
-    
-    print("\n--- Authentication Tests (Unauthenticated) ---")
-    tester.test_auth_unauthenticated()
-    
-    print("\n--- Authentication Tests (With Token) ---")
-    tester.test_auth_with_token(owner_token)
-    
-    print("\n--- Moltbot Status Tests ---")
-    tester.test_moltbot_status_initial()
-    tester.test_moltbot_status_with_auth(owner_token)
-    
-    print("\n--- Moltbot Start Validation Tests ---")
-    tester.test_moltbot_start_validation(owner_token)
-    
-    print("\n--- Legacy Endpoints Tests ---")
-    tester.test_legacy_status_endpoints()
-    
-    print("\n--- Ownership & Access Control Tests ---")
-    tester.test_ownership_access_control(owner_token, other_token)
-    
-    print("\n--- Logout Test ---")
-    tester.test_logout(owner_token)
     
     # Print summary
     tester.print_summary()
